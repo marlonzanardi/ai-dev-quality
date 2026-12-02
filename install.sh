@@ -8,7 +8,9 @@ shopt -s nullglob
 
 cd "$(dirname "$0")"
 root=$(pwd -W 2>/dev/null || pwd)
-plugins=(ponytail pstack thermos superpowers karpathy)
+plugins=(ponytail pstack thermos superpowers karpathy validacao)
+# Plugins de terceiros vêm do sync.sh para vendor/; os próprios ficam versionados em plugins/.
+src() { if [[ -d "plugins/$1" ]]; then echo "plugins/$1"; else echo "vendor/$1"; fi; }
 
 g=$'\e[32m' y=$'\e[33m' c=$'\e[36m' b=$'\e[1m' d=$'\e[2m' r=$'\e[0m'
 ok()    { echo "  ${g}✔${r} $*"; }
@@ -79,7 +81,7 @@ if has cursor || has codex || has copilot; then
 
   for p in "${plugins[@]}"; do
     n=0
-    for path in vendor/"$p"/skills/*/; do
+    for path in "$(src "$p")"/skills/*/; do
       s=$(basename "$path")
       if [[ -e "$dir/$s" ]]; then
         warn "$s já existe em $dir, mantido o seu"
@@ -106,6 +108,7 @@ cat <<EOF
     karpathy       pensar antes, solução simples, mudança cirúrgica
     superpowers    brainstorming → plano → TDD → debug → verificação → review
     ponytail       menor código que funciona ${d}(no Claude fica sempre ligado via hook)${r}
+    validacao      validação com evidência real antes de construir ${d}(código, telas, POC; pede login quando faltar)${r}
 
   ${b}Sob demanda${r}
     /ponytail-review                     revisa o diff: bugs, segurança, testes faltando, o que cortar

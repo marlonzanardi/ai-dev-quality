@@ -28,6 +28,11 @@
       "name": "karpathy",
       "description": "Diretrizes do Karpathy: pensar antes, simplicidade, mudança cirúrgica, objetivo verificável.",
       "source": "./vendor/karpathy"
+    },
+    {
+      "name": "validacao",
+      "description": "Valida qualquer demanda de tecnologia com evidência real (código, telas e prova de conceito) antes de construir.",
+      "source": "./plugins/validacao"
     }
   ]
 }
