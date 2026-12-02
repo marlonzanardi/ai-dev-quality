@@ -8,7 +8,7 @@ shopt -s nullglob
 
 cd "$(dirname "$0")"
 root=$(pwd -W 2>/dev/null || pwd)
-plugins=(ponytail pstack thermos superpowers karpathy engine)
+plugins=(ponytail pstack thermos superpowers karpathy validacao)
 # Plugins de terceiros vêm do sync.sh para vendor/; os próprios ficam versionados em plugins/.
 src() { if [[ -d "plugins/$1" ]]; then echo "plugins/$1"; else echo "vendor/$1"; fi; }
 
@@ -108,7 +108,7 @@ cat <<EOF
     karpathy       pensar antes, solução simples, mudança cirúrgica
     superpowers    brainstorming → plano → TDD → debug → verificação → review
     ponytail       menor código que funciona ${d}(no Claude fica sempre ligado via hook)${r}
-    engine         validação com evidência real antes de construir ${d}(código, telas, POC; pede login quando faltar)${r}
+    validacao      validação com evidência real antes de construir ${d}(código, telas, POC; pede login quando faltar)${r}
 
   ${b}Sob demanda${r}
     /ponytail-review                     revisa o diff: bugs, segurança, testes faltando, o que cortar

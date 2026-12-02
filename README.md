@@ -39,9 +39,9 @@ Se o instalador do Claude Code avisar que `~/.local/bin` não está no PATH, adi
 | **thermos** | [cursor/plugins/thermos](https://github.com/cursor/plugins/tree/main/thermos) | Duas revisões severas em paralelo, uma de bugs e segurança e outra de qualidade de código, com os achados combinados no final. |
 | **superpowers** | [obra/superpowers](https://github.com/obra/superpowers) | Fluxo de trabalho completo: brainstorming, plano, TDD, debug sistemático, verificação antes de dizer "pronto" e code review. |
 | **karpathy** | [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | Diretrizes curtas: pensar antes de codar, simplicidade, mudança cirúrgica e objetivo verificável. |
-| **engine** | este repositório (`plugins/engine`) | Skills próprias. Hoje: `validacao-com-evidencia`, que valida a demanda com evidência real (código no remoto, telas, prova de conceito) antes de construir e, quando falta acesso, abre a tela e pede o login em vez de desistir. |
+| **validacao** | este repositório (`plugins/validacao`) | Skill `validacao-com-evidencia`: antes de construir qualquer demanda de tecnologia, valida cada premissa com evidência real (código no remoto, consoles e telas, prova de conceito no ambiente). Quando falta acesso, abre a tela e pede o login em vez de desistir. |
 
-Os três primeiros vêm do vídeo que deu origem ao repositório. Superpowers e Karpathy são os conjuntos mais usados hoje para o mesmo objetivo. O **engine** é o único versionado aqui dentro; os outros são baixados pelo `sync.sh`.
+Os três primeiros vêm do vídeo que deu origem ao repositório. Superpowers e Karpathy são os conjuntos mais usados hoje para o mesmo objetivo. O **validacao** é o único versionado aqui dentro; os outros são baixados pelo `sync.sh`.
 
 Referências de um projeto específico (endereços, tenant, comandos locais) **não entram neste repositório, que é público**. Elas ficam em `references/<projeto>.md` na instalação local da skill.
 
@@ -54,7 +54,7 @@ Estas skills a IA ativa sozinha quando o assunto da conversa bate com a descriç
 - **karpathy**: em qualquer escrita, revisão ou refatoração de código.
 - **superpowers**: antes de criar algo (brainstorming), antes de implementar (plano e TDD), ao achar um bug (debug sistemático) e antes de concluir (verificação).
 - **ponytail**: no Claude Code fica sempre ligado por um hook; nas outras ferramentas, entra quando o assunto bate.
-- **engine / validacao-com-evidencia**: ao validar uma demanda, montar o plano de uma HU, preparar uma decisão de arquitetura ou pedir uma prova de conceito. Também dá para chamar direto (`/engine:validacao-com-evidencia`).
+- **validacao**: ao validar uma demanda, planejar uma entrega, preparar uma decisão técnica ou pedir uma prova de conceito, em qualquer stack. Também dá para chamar direto (`/validacao:validacao-com-evidencia`).
 
 ### Sob demanda
 

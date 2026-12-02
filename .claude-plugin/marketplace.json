@@ -30,9 +30,9 @@
       "source": "./vendor/karpathy"
     },
     {
-      "name": "engine",
-      "description": "Skills próprias: validação de demanda com evidência real (código, telas e POC) antes de construir.",
-      "source": "./plugins/engine"
+      "name": "validacao",
+      "description": "Valida qualquer demanda de tecnologia com evidência real (código, telas e prova de conceito) antes de construir.",
+      "source": "./plugins/validacao"
     }
   ]
 }
